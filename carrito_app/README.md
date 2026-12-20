@@ -1,0 +1,35 @@
+# Carrito
+
+App para tablet Android (carrito de comida). Funciona sin internet y guarda todo en la tablet. Con wifi, sube reportes y copias a Google Drive.
+
+## Estructura
+
+- `index.html`, `css/estilos.css`: pantallas.
+- `js/catalogo.js`: insumos, productos y recetas (generado desde la planilla v5).
+- `js/db.js`: base local (IndexedDB), solo altas.
+- `js/app.js`: pantallas Pedidos, Ingreso, Reporte y Copia.
+- `js/xlsx.js`: genera el Excel dentro del navegador.
+- `js/drive.js`: subida a Google Drive.
+- `sw.js`, `manifest.webmanifest`: instalación y uso sin wifi.
+- `config.example.js`: modelo del Client ID. Copiarlo como `config.js` y pegar el ID.
+
+## Configurar Drive
+
+1. Copiá `config.example.js` como `config.js` y pegá tu Client ID.
+2. Publicá el proyecto en GitHub Pages (Settings → Pages).
+3. Abrí la app desde la tablet y tocá **Conectar Drive**. Pedí permiso solo para los archivos que crea la app.
+
+## Instalar en la tablet
+
+1. Abrí la dirección de GitHub Pages en Chrome, con wifi.
+2. Menú de Chrome → **Agregar a pantalla de inicio** (o *Instalar app*).
+3. Dejá la tablet conectada un rato para que guarde la versión sin conexión.
+
+## Actualizar
+
+Subí cambios a GitHub. La tablet descarga la versión nueva con wifi y la activa la próxima vez que se abre la app. Los datos no se tocan.
+
+## Importante
+
+- Los CSV de `fuentes/`, la planilla, `config.js` y los JSON de copia no se suben al repositorio.
+- Publicar en GitHub Pages deja precios y recetas visibles para quien tenga la dirección.
