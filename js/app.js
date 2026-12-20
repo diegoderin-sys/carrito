@@ -249,9 +249,23 @@ const APP = (() => {
   }
 
   // ---------- Navegación ----------
+  // Pedidos es la pantalla principal. "Stock ▾" abre el menú con Ingreso, Reporte y Volver.
+  function abrirMenu() {
+    $('#stock-menu').hidden = false;
+    $('#stock-boton').setAttribute('aria-expanded', 'true');
+  }
+
+  function cerrarMenu() {
+    $('#stock-menu').hidden = true;
+    $('#stock-boton').setAttribute('aria-expanded', 'false');
+  }
+
   function mostrar(id) {
     document.querySelectorAll('section.pantalla').forEach((s) => s.hidden = s.id !== id);
-    document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('activo', b.dataset.ir === id));
+    // El botón Stock queda marcado mientras estás en una pantalla de Stock.
+    $('#stock-boton').classList.toggle('activo', id !== 'pedidos');
+    cerrarMenu();
+    window.scrollTo(0, 0);
     if (id === 'ingreso') pantallaIngreso();
     if (id === 'pedidos') pantallaPedidos();
     if (id === 'reporte') pintarReporte();
@@ -262,7 +276,13 @@ const APP = (() => {
     if (navigator.storage && navigator.storage.persist) await navigator.storage.persist();
     eventos = await DB.eventos();
 
-    document.querySelectorAll('nav button').forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.ir)));
+    $('#stock-boton').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('#stock-menu').hidden ? abrirMenu() : cerrarMenu();
+    });
+    document.querySelectorAll('#stock-menu button').forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.ir)));
+    // Tocar fuera del menú lo cierra.
+    document.addEventListener('click', (e) => { if (!e.target.closest('.menu-stock')) cerrarMenu(); });
     $('#ing-guardar').addEventListener('click', guardarIngreso);
     $('#ped-confirmar').addEventListener('click', confirmarVenta);
     $('#ped-anular').addEventListener('click', anularUltimaVenta);

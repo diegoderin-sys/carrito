@@ -7,11 +7,17 @@ App para tablet Android (carrito de comida). Funciona sin internet y guarda todo
 - `index.html`, `css/estilos.css`: pantallas.
 - `js/catalogo.js`: insumos, productos y recetas (generado desde la planilla v5).
 - `js/db.js`: base local (IndexedDB), solo altas.
-- `js/app.js`: pantallas Pedidos, Ingreso, Reporte y Copia.
+- `js/app.js`: pantallas Pedidos, Ingreso, Reporte y Copia, y el menú Stock.
 - `js/xlsx.js`: genera el Excel dentro del navegador.
 - `js/drive.js`: subida a Google Drive.
 - `sw.js`, `manifest.webmanifest`: instalación y uso sin wifi.
 - `config.example.js`: modelo del Client ID. Copiarlo como `config.js` y pegar el ID.
+
+## Cómo se usa
+
+- La app abre siempre en **Pedidos**.
+- Arriba a la izquierda, el botón **Stock ▾** abre un menú: *Ingreso de mercadería*, *Reporte del día* y *← Volver a Pedidos*.
+- La copia de seguridad (exportar y restaurar) está en *Reporte del día*.
 
 ## Configurar Drive
 

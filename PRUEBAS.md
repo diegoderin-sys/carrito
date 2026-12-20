@@ -2,6 +2,7 @@
 
 Antes de usar la app en el carrito, pasar todos estos puntos. Anotar fecha y resultado.
 
+- [ ] Al abrir la app arranca en Pedidos. El botón Stock ▾ abre el menú, cada opción lleva a su pantalla y tocar afuera lo cierra. Lo que había en el carrito sigue ahí al volver a Pedidos.
 - [ ] Modo avión durante una hora: hacer al menos 3 ventas y 2 ingresos. Deben quedar guardados.
 - [ ] Apagar la tablet en mitad de una venta (antes de confirmar). Al volver, la venta no debe quedar a medias.
 - [ ] Anular la última venta: el stock de sus insumos vuelve a sumar.

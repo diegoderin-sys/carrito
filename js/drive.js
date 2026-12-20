@@ -19,7 +19,9 @@ const DRIVE = (() => {
 
   // Pide token. La primera vez tiene que tocarse el botón "Conectar Drive" (el navegador lo exige).
   async function connect(interactive) {
-    const clientId = window.CONFIG && window.CONFIG.CLIENT_ID;
+    // Acepta los dos formatos de config.js: CONFIG.CLIENT_ID o AEROBURGER_CONFIG.googleClientId.
+    const clientId = (window.CONFIG && window.CONFIG.CLIENT_ID) ||
+      (window.AEROBURGER_CONFIG && window.AEROBURGER_CONFIG.googleClientId);
     if (!clientId) throw new Error('Falta CLIENT_ID en config.js');
     await loadGis();
     return new Promise((resolve, reject) => {
