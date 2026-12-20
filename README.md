@@ -19,6 +19,12 @@ App para tablet Android (carrito de comida). Funciona sin internet y guarda todo
 - Arriba a la izquierda, el botón **Stock ▾** abre un menú: *Ingreso de mercadería*, *Reporte del día* y *← Volver a Pedidos*.
 - La copia de seguridad (exportar y restaurar) está en *Reporte del día*.
 
+## Cambiar precios u ocultar productos
+
+- Los precios están en `js/catalogo.js` (campo `precio`). Las ventas ya hechas guardan su precio y no cambian.
+- Para sacar un producto o insumo de la pantalla, agregale `"activo": false`. No lo borres: si ya tuvo ventas o ingresos, la app los necesita.
+- Después de cualquier cambio, subí la versión del caché en `sw.js` (por ejemplo `carrito-v4` → `carrito-v5`) para que la tablet lo tome.
+
 ## Configurar Drive
 
 1. Copiá `config.example.js` como `config.js` y pegá tu Client ID.

@@ -4,6 +4,9 @@ const APP = (() => {
   const C = window.CATALOGO;
   const insumoPorId = Object.fromEntries(C.insumos.map((i) => [i.id, i]));
   const productoPorId = Object.fromEntries(C.productos.map((p) => [p.id, p]));
+  // "activo": false en el catálogo oculta un producto o insumo de las pantallas,
+  // pero sigue existiendo para que el historial (ventas, ingresos, stock) no se rompa.
+  const activo = (x) => x.activo !== false;
   const recetaPorProducto = {};
   C.recetas.forEach((r) => (recetaPorProducto[r.producto] = recetaPorProducto[r.producto] || []).push(r));
 
@@ -48,7 +51,7 @@ const APP = (() => {
   // ---------- Ingreso de mercadería ----------
   function pantallaIngreso() {
     const sel = $('#ing-insumo');
-    sel.innerHTML = C.insumos
+    sel.innerHTML = C.insumos.filter(activo)
       .map((i) => `<option value="${i.id}">${i.nombre} (compra: ${i.unidadCompra})</option>`)
       .join('');
     $('#ing-fecha').value = hoy();
@@ -83,10 +86,11 @@ const APP = (() => {
 
   // ---------- Pedidos ----------
   function pantallaPedidos() {
-    const cats = [...new Set(C.productos.map((p) => p.categoria))];
+    const productos = C.productos.filter(activo);
+    const cats = [...new Set(productos.map((p) => p.categoria))];
     $('#ped-productos').innerHTML = cats
       .map((cat) => `<h3>${cat}</h3><div class="grilla">` +
-        C.productos.filter((p) => p.categoria === cat)
+        productos.filter((p) => p.categoria === cat)
           .map((p) => `<button class="prod" data-id="${p.id}">${p.nombre}<small>${pesos(p.precio)}</small></button>`)
           .join('') + '</div>')
       .join('');

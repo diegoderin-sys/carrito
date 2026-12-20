@@ -1,4 +1,6 @@
 // Generado desde AEROBURGER_base_sistema_v5.xlsx. Precios y recetas: no editar a mano sin revisar la planilla.
+// Para sacar un producto o insumo de las pantallas, NO lo borres: agregale "activo": false.
+// Así su historial (ventas, ingresos, stock, reportes) sigue funcionando. Para volver a mostrarlo, sacá esa línea o poné true.
 window.CATALOGO = {
  insumos: [
  {
