@@ -1,56 +1,43 @@
-/* Service worker de AEROBURGER.
-   Versión de la caché: subila en cada publicación. Si no cambia este
-   archivo, la tablet sigue con la copia anterior.
-   Nunca toca IndexedDB: una actualización no borra ventas ni stock. */
-const CACHE = "aeroburger-v1";
-
+// Service worker: guarda la app para usarla sin wifi.
+// Al haber red, baja la versión nueva y la activa la próxima vez que se abre la app.
+const CACHE = 'carrito-v2';
 const ARCHIVOS = [
-  "./",
-  "./index.html",
-  "./css/estilos.css",
-  "./js/catalogo.js",
-  "./js/db.js",
-  "./js/xlsx.js",
-  "./js/drive.js",
-  "./js/app.js",
-  "./manifest.webmanifest",
-  "./iconos/icono-192.png",
-  "./iconos/icono-512.png"
+  './',
+  './index.html',
+  './css/estilos.css',
+  './js/catalogo.js',
+  './js/db.js',
+  './js/xlsx.js',
+  './js/drive.js',
+  './js/app.js',
+  './manifest.webmanifest',
 ];
 
-self.addEventListener("install", (evento) => {
-  evento.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ARCHIVOS)));
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)));
 });
 
-self.addEventListener("activate", (evento) => {
-  evento.waitUntil(
-    caches.keys()
-      .then((claves) => Promise.all(
-        claves.filter((clave) => clave !== CACHE).map((clave) => caches.delete(clave))
-      ))
-      .then(() => self.clients.claim())
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+    )
   );
 });
 
-self.addEventListener("message", (evento) => {
-  if (evento.data && evento.data.tipo === "activar") self.skipWaiting();
-});
-
-self.addEventListener("fetch", (evento) => {
-  const pedido = evento.request;
-  if (pedido.method !== "GET") return;
-  const url = new URL(pedido.url);
-  if (url.origin !== self.location.origin) return;
-  if (url.pathname.endsWith("/sw.js")) return;
-
-  if (pedido.mode === "navigate") {
-    evento.respondWith(
-      caches.match("./index.html").then((cacheado) => cacheado || fetch(pedido))
-    );
-    return;
-  }
-
-  evento.respondWith(
-    caches.match(pedido).then((cacheado) => cacheado || fetch(pedido))
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // Primero caché (funciona sin wifi); en segundo plano se actualiza para la próxima vez.
+  e.respondWith(
+    caches.match(e.request).then((cached) => {
+      const red = fetch(e.request)
+        .then((resp) => {
+          if (resp.ok) caches.open(CACHE).then((c) => c.put(e.request, resp.clone()));
+          return resp;
+        })
+        .catch(() => cached);
+      return cached || red;
+    })
   );
 });
