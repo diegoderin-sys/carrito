@@ -1,0 +1,14 @@
+---
+description: Reglas del proyecto AEROBURGER
+alwaysApply: true
+---
+
+# Reglas del proyecto AEROBURGER
+
+- Respondé y escribí la interfaz y los comentarios en español rioplatense.
+- Nunca inventes datos de precios, insumos ni recetas: tomalos de la planilla o preguntá.
+- Los eventos son inmutables: nunca edites ni borres registros; las correcciones son eventos de anulación.
+- Antes de crear o modificar varios archivos, mostrá el plan y esperá mi OK.
+- No ejecutes comandos de terminal sin pedir permiso. No borres archivos sin pedir permiso.
+- No subas al repositorio secretos, copias de seguridad (.json) ni la planilla con datos reales.
+- Hacé cambios chicos y explicá qué cambió en cada uno.

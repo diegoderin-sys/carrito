@@ -1,0 +1,5 @@
+backups/
+*.json
+.env
+fuentes/
+.DS_Store
