@@ -1,10 +1,12 @@
 // Service worker: guarda la app para usarla sin wifi.
-// Al haber red, baja la versión nueva y la activa la próxima vez que se abre la app.
-const CACHE = 'carrito-v6';
+// Al haber red, baja la versión nueva y la activa enseguida (la página se recarga sola).
+importScripts('js/version.js');
+const CACHE = 'carrito-v' + self.VERSION;
 const ARCHIVOS = [
   './',
   './index.html',
   './css/estilos.css',
+  './js/version.js',
   './js/catalogo.js',
   './js/db.js',
   './js/xlsx.js',
@@ -16,14 +18,19 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)));
+  // cache: 'reload' baja los archivos del servidor, no de la memoria del navegador.
+  e.waitUntil(
+    caches.open(CACHE)
+      .then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    )
+    ).then(() => self.clients.claim())
   );
 });
 

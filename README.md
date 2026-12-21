@@ -23,7 +23,7 @@ App para tablet Android (carrito de comida). Funciona sin internet y guarda todo
 
 - Los precios están en `js/catalogo.js` (campo `precio`). Las ventas ya hechas guardan su precio y no cambian.
 - Para sacar un producto o insumo de la pantalla, agregale `"activo": false`. No lo borres: si ya tuvo ventas o ingresos, la app los necesita.
-- Después de cualquier cambio, subí la versión del caché en `sw.js` (por ejemplo `carrito-v4` → `carrito-v5`) para que la tablet lo tome.
+- Después de cualquier cambio, subí en 1 el número de `js/version.js`. La tablet baja la versión nueva sola al abrir la app con wifi. La versión que tiene se ve al final del menú Stock.
 
 ## Configurar Drive
 
@@ -39,7 +39,7 @@ App para tablet Android (carrito de comida). Funciona sin internet y guarda todo
 
 ## Actualizar
 
-Subí cambios a GitHub. La tablet descarga la versión nueva con wifi y la activa la próxima vez que se abre la app. Los datos no se tocan.
+Subí cambios a GitHub (con `js/version.js` un número más arriba). Al abrir la app con wifi, baja la versión nueva y se recarga sola. Los datos no se tocan.
 
 ## Importante
 

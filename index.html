@@ -17,6 +17,7 @@
         <button role="menuitem" data-ir="ingreso">Ingreso de mercadería</button>
         <button role="menuitem" data-ir="reporte">Reporte del día</button>
         <button role="menuitem" data-ir="pedidos">← Volver a Pedidos</button>
+        <p id="version"></p>
       </div>
     </div>
     <h1>CARRITO</h1>
@@ -75,6 +76,7 @@
 
   <div id="aviso" role="status" hidden></div>
 
+  <script src="js/version.js"></script>
   <script src="js/catalogo.js"></script>
   <script src="js/db.js"></script>
   <script src="js/xlsx.js"></script>
@@ -82,7 +84,22 @@
   <script src="js/app.js"></script>
   <script>
     // Config local (CLIENT_ID de Google). No se sube al repositorio.
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+    // Al abrir, busca versión nueva. Si la hay, se instala y la página se recarga sola una vez.
+    if ('serviceWorker' in navigator) {
+      const habiaVersion = !!navigator.serviceWorker.controller;
+      let recargando = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!habiaVersion || recargando) return;
+        recargando = true;
+        location.reload();
+      });
+      navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+        reg.update();
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible') reg.update();
+        });
+      });
+    }
   </script>
   <script src="config.js" onerror="window.CONFIG = {}"></script>
 </body>

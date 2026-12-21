@@ -54,7 +54,8 @@ header h1 { flex: 1; }
   font-weight: bold;
   text-align: left;
 }
-#stock-menu button:last-child { border-bottom: none; color: #c0392b; }
+#stock-menu button:last-of-type { border-bottom: none; color: #c0392b; }
+#version { margin: 0; padding: 8px 16px; font-size: 13px; color: #999; border-top: 1px solid #eee; }
 #stock-menu button:active { background: #ffe9e6; }
 h2 { margin: 4px 0 12px; font-size: 20px; color: #c0392b; }
 

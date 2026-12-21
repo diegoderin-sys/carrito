@@ -318,6 +318,7 @@ const APP = (() => {
     $('#drive-conectar').addEventListener('click', () => sincronizarAhora(true));
     window.addEventListener('online', () => sincronizarAhora(false));
 
+    $('#version').textContent = 'Versión ' + (window.VERSION || '?');
     mostrar('pedidos');
     respaldoAutomatico();
   }
