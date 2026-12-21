@@ -242,147 +242,159 @@ window.CATALOGO = {
  {
   "id": "S01",
   "nombre": "Hamburguesa casera sola",
-  "categoria": "Sándwich",
+  "categoria": "Hamburguesa",
   "precio": 10000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Sola"
  },
  {
   "id": "S02",
   "nombre": "Hamburguesa casera completa",
-  "categoria": "Sándwich",
+  "categoria": "Hamburguesa",
   "precio": 12000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Completa"
  },
  {
   "id": "S03",
   "nombre": "Hamburguesa casera re completa",
-  "categoria": "Sándwich",
+  "categoria": "Hamburguesa",
   "precio": 15000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Re completa"
  },
  {
   "id": "S04",
   "nombre": "Hamburguesa casera casa",
-  "categoria": "Sándwich",
+  "categoria": "Hamburguesa",
   "precio": 15000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Casa"
  },
  {
   "id": "S05",
   "nombre": "Bondiola sola",
-  "categoria": "Sándwich",
+  "categoria": "Bondiola",
   "precio": 10000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Sola"
  },
  {
   "id": "S06",
   "nombre": "Bondiola completa",
-  "categoria": "Sándwich",
+  "categoria": "Bondiola",
   "precio": 12000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Completa"
  },
  {
   "id": "S07",
   "nombre": "Bondiola re completa",
-  "categoria": "Sándwich",
+  "categoria": "Bondiola",
   "precio": 15000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Re completa"
  },
  {
   "id": "S08",
   "nombre": "Bondiola casa",
-  "categoria": "Sándwich",
+  "categoria": "Bondiola",
   "precio": 15000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Casa"
  },
  {
   "id": "S09",
   "nombre": "Churrasco sola",
-  "categoria": "Sándwich",
+  "categoria": "Churrasco",
   "precio": 10000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Sola"
  },
  {
   "id": "S10",
   "nombre": "Churrasco completa",
-  "categoria": "Sándwich",
+  "categoria": "Churrasco",
   "precio": 12000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Completa"
  },
  {
   "id": "S11",
   "nombre": "Churrasco re completa",
-  "categoria": "Sándwich",
+  "categoria": "Churrasco",
   "precio": 15000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Re completa"
  },
  {
   "id": "S12",
   "nombre": "Churrasco casa",
-  "categoria": "Sándwich",
+  "categoria": "Churrasco",
   "precio": 15000,
-  "insumo": null
+  "insumo": null,
+  "corto": "Casa"
  },
  {
   "id": "PN01",
-  "nombre": "Pancho solo",
-  "categoria": "Pancho",
+  "nombre": "Pancho",
+  "categoria": "Pancho y papas",
   "precio": 4000,
   "insumo": null
  },
  {
   "id": "PF01",
-  "nombre": "Papas fritas (porción)",
-  "categoria": "Papas",
+  "nombre": "Papas fritas",
+  "categoria": "Pancho y papas",
   "precio": 4000,
   "insumo": null
  },
  {
   "id": "B02",
   "nombre": "Coca",
-  "categoria": "Bebida",
+  "categoria": "Bebidas",
   "precio": 4000,
   "insumo": "I21"
  },
  {
   "id": "B03",
   "nombre": "Coca Zero",
-  "categoria": "Bebida",
+  "categoria": "Bebidas",
   "precio": 4000,
   "insumo": "I22"
  },
  {
   "id": "B04",
   "nombre": "Sprite",
-  "categoria": "Bebida",
+  "categoria": "Bebidas",
   "precio": 4000,
   "insumo": "I23"
  },
  {
   "id": "B05",
   "nombre": "Fanta",
-  "categoria": "Bebida",
+  "categoria": "Bebidas",
   "precio": 4000,
   "insumo": "I24"
  },
  {
   "id": "B06",
   "nombre": "Monster mango",
-  "categoria": "Bebida",
+  "categoria": "Bebidas",
   "precio": 5000,
   "insumo": "I29"
  },
  {
   "id": "B07",
   "nombre": "Monster Energy",
-  "categoria": "Bebida",
+  "categoria": "Bebidas",
   "precio": 5000,
   "insumo": "I30"
  },
  {
   "id": "B08",
   "nombre": "Monster watermelon",
-  "categoria": "Bebida",
+  "categoria": "Bebidas",
   "precio": 5000,
   "insumo": "I35"
  }

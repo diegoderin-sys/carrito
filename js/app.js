@@ -19,6 +19,16 @@ const APP = (() => {
   const hoy = () => new Intl.DateTimeFormat('sv-SE', { timeZone: TZ }).format(new Date());
   const ahora = () => new Date().toLocaleTimeString('es-AR', { timeZone: TZ, hour12: false });
 
+  let avisoTimer = null;
+  function aviso(texto, tipo = 'ok') {
+    const el = $('#aviso');
+    el.textContent = texto;
+    el.className = tipo;
+    el.hidden = false;
+    clearTimeout(avisoTimer);
+    avisoTimer = setTimeout(() => (el.hidden = true), tipo === 'ok' ? 1800 : 2500);
+  }
+
   function nuevoId() {
     return crypto.randomUUID();
   }
@@ -68,7 +78,7 @@ const APP = (() => {
   async function guardarIngreso() {
     const insumo = insumoPorId[$('#ing-insumo').value];
     const cantidad = parseFloat($('#ing-cantidad').value);
-    if (!cantidad || cantidad <= 0) return alert('Poné una cantidad mayor a cero.');
+    if (!cantidad || cantidad <= 0) return aviso('Poné una cantidad mayor a cero', 'error');
     await guardar({
       tipo: 'ingreso',
       insumo: insumo.id,
@@ -81,7 +91,7 @@ const APP = (() => {
     $('#ing-cantidad').value = '';
     $('#ing-nota').value = '';
     listaIngresosHoy();
-    alert('Ingreso guardado.');
+    aviso('Ingreso guardado ✓');
   }
 
   // ---------- Pedidos ----------
@@ -91,7 +101,7 @@ const APP = (() => {
     $('#ped-productos').innerHTML = cats
       .map((cat) => `<h3>${cat}</h3><div class="grilla">` +
         productos.filter((p) => p.categoria === cat)
-          .map((p) => `<button class="prod" data-id="${p.id}">${p.nombre}<small>${pesos(p.precio)}</small></button>`)
+          .map((p) => `<button class="prod" data-id="${p.id}">${p.corto || p.nombre}<small>${pesos(p.precio)}</small></button>`)
           .join('') + '</div>')
       .join('');
     document.querySelectorAll('.prod').forEach((b) => b.addEventListener('click', () => {
@@ -108,12 +118,22 @@ const APP = (() => {
   function pintarCarrito() {
     const ids = Object.keys(carrito);
     $('#ped-carrito').innerHTML = ids.length
-      ? ids.map((id) => `<li><span>${productoPorId[id].nombre} x${carrito[id]}</span>
-          <button class="menos" data-id="${id}">−</button></li>`).join('')
+      ? ids.map((id) => `<li>
+          <span class="item">${productoPorId[id].nombre}</span>
+          <span class="cant">
+            <button class="menos" data-id="${id}" aria-label="Uno menos">−</button>
+            <b>${carrito[id]}</b>
+            <button class="mas" data-id="${id}" aria-label="Uno más">+</button>
+          </span>
+          <span class="sub">${pesos(productoPorId[id].precio * carrito[id])}</span></li>`).join('')
       : '<li class="vacio">Carrito vacío</li>';
     document.querySelectorAll('.menos').forEach((b) => b.addEventListener('click', () => {
       carrito[b.dataset.id]--;
       if (carrito[b.dataset.id] <= 0) delete carrito[b.dataset.id];
+      pintarCarrito();
+    }));
+    document.querySelectorAll('.mas').forEach((b) => b.addEventListener('click', () => {
+      carrito[b.dataset.id]++;
       pintarCarrito();
     }));
     $('#ped-total').textContent = pesos(totalCarrito());
@@ -122,26 +142,25 @@ const APP = (() => {
 
   async function confirmarVenta() {
     const ids = Object.keys(carrito);
-    if (!ids.length) return alert('El carrito está vacío.');
-    if (!medio) return alert('Elegí el medio de pago.');
+    if (!ids.length) return aviso('El carrito está vacío', 'error');
+    if (!medio) return aviso('Elegí Efectivo o QR', 'error');
     const lineas = ids.map((id) => ({ producto: id, cantidad: carrito[id], precio: productoPorId[id].precio }));
     const total = totalCarrito();
     await guardar({ tipo: 'venta', lineas, total, medio, fecha: hoy(), hora: ahora() });
-    const negativos = Object.entries(calcularStock()).filter(([, v]) => v < 0).map(([k]) => insumoPorId[k].nombre);
     carrito = {};
     medio = null;
     pintarCarrito();
-    if (negativos.length) alert('Venta guardada. Ojo: stock en negativo en ' + negativos.join(', ') + '. Cargá el ingreso que falta.');
+    aviso('Pedido exitoso ✓');
   }
 
   async function anularUltimaVenta() {
     const anuladas = new Set(eventos.filter((e) => e.tipo === 'anulacion').map((e) => e.venta));
     const ventas = eventos.filter((e) => e.tipo === 'venta' && !anuladas.has(e.id));
-    if (!ventas.length) return alert('No hay ventas para anular.');
+    if (!ventas.length) return aviso('No hay ventas para anular', 'error');
     const ultima = ventas.sort((a, b) => (a.creado < b.creado ? 1 : -1))[0];
     if (!confirm(`¿Anular la última venta (${pesos(ultima.total)}, ${ultima.medio})? Queda registrada como anulada.`)) return;
     await guardar({ tipo: 'anulacion', venta: ultima.id, fecha: hoy(), hora: ahora() });
-    alert('Venta anulada.');
+    aviso('Venta anulada');
   }
 
   // ---------- Reporte ----------
@@ -150,7 +169,7 @@ const APP = (() => {
     const anuladas = new Set(eventos.filter((e) => e.tipo === 'anulacion').map((e) => e.venta));
     const vigentes = ventas.filter((v) => !anuladas.has(v.id));
     const porProducto = {};
-    const porMedio = { efectivo: 0, qr: 0, tarjeta: 0 };
+    const porMedio = { efectivo: 0, qr: 0 };
     let total = 0;
     for (const v of vigentes) {
       total += v.total;
@@ -169,7 +188,7 @@ const APP = (() => {
     const r = resumenDia(hoy());
     $('#rep-resumen').innerHTML = `
       <p><b>Ventas de hoy:</b> ${pesos(r.total)} (${r.vigentes.length} ventas)</p>
-      <p>Efectivo ${pesos(r.porMedio.efectivo)} · QR ${pesos(r.porMedio.qr)} · Tarjeta ${pesos(r.porMedio.tarjeta)}</p>`;
+      <p>Efectivo ${pesos(r.porMedio.efectivo)} · QR ${pesos(r.porMedio.qr)}${r.porMedio.tarjeta ? ' · Tarjeta ' + pesos(r.porMedio.tarjeta) : ''}</p>`;
   }
 
   function armarExcel(dia) {
@@ -182,7 +201,7 @@ const APP = (() => {
         ['Cantidad de ventas', r.vigentes.length],
         ['Efectivo', r.porMedio.efectivo],
         ['QR', r.porMedio.qr],
-        ['Tarjeta', r.porMedio.tarjeta],
+        ...(r.porMedio.tarjeta ? [['Tarjeta', r.porMedio.tarjeta]] : []),
       ] },
       { name: 'Ventas por producto', rows: [['Producto', 'Cantidad', 'Monto'],
         ...Object.entries(r.porProducto).map(([id, v]) => [productoPorId[id].nombre, v.cantidad, v.monto])] },
@@ -240,6 +259,8 @@ const APP = (() => {
 
   async function sincronizarAhora(interactive) {
     const res = await DRIVE.sincronizar(interactive);
+    // Mientras Drive no esté configurado, no se muestra nada arriba.
+    if (res.error && res.error.includes('CLIENT_ID')) return actualizarEstadoSync('');
     let msg = `Subidos: ${res.subidos} · Pendientes: ${res.pendientes}`;
     if (res.error) msg += ` · Error: ${res.error}`;
     actualizarEstadoSync(msg);

@@ -1,6 +1,6 @@
 // Service worker: guarda la app para usarla sin wifi.
 // Al haber red, baja la versión nueva y la activa la próxima vez que se abre la app.
-const CACHE = 'carrito-v4';
+const CACHE = 'carrito-v5';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -11,6 +11,8 @@ const ARCHIVOS = [
   './js/drive.js',
   './js/app.js',
   './manifest.webmanifest',
+  './iconos/icono-192.png',
+  './iconos/icono-512.png',
 ];
 
 self.addEventListener('install', (e) => {

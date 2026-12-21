@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#c0392b">
   <title>CARRITO</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="iconos/icono-192.png">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
@@ -31,9 +32,8 @@
         <div class="medios">
           <button class="medio" data-medio="efectivo">Efectivo</button>
           <button class="medio" data-medio="qr">QR</button>
-          <button class="medio" data-medio="tarjeta">Tarjeta</button>
         </div>
-        <button id="ped-confirmar" class="grande">Confirmar venta</button>
+        <button id="ped-confirmar" class="grande">Confirmar pedido</button>
         <button id="ped-anular" class="secundario">Anular última venta</button>
       </div>
     </section>
@@ -72,6 +72,8 @@
       </label>
     </section>
   </main>
+
+  <div id="aviso" role="status" hidden></div>
 
   <script src="js/catalogo.js"></script>
   <script src="js/db.js"></script>
