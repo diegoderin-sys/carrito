@@ -236,6 +236,87 @@ window.CATALOGO = {
   "unidadUso": "unidad",
   "precio": 15300,
   "merma": 0
+ },
+ {
+  "id": "I36",
+  "nombre": "Power Frut",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 8800,
+  "merma": 0
+ },
+ {
+  "id": "I37",
+  "nombre": "Power Azul",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 8800,
+  "merma": 0
+ },
+ {
+  "id": "I38",
+  "nombre": "Power Manzana",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 8800,
+  "merma": 0
+ },
+ {
+  "id": "I39",
+  "nombre": "Power Ananá",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 8800,
+  "merma": 0
+ },
+ {
+  "id": "I40",
+  "nombre": "Speed",
+  "unidadCompra": "pack",
+  "factor": 12,
+  "unidadUso": "unidad",
+  "precio": 26400,
+  "merma": 0
+ },
+ {
+  "id": "I41",
+  "nombre": "Manaos lata",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 4800,
+  "merma": 0
+ },
+ {
+  "id": "I42",
+  "nombre": "Sprite lata",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 9950,
+  "merma": 0
+ },
+ {
+  "id": "I43",
+  "nombre": "Coca lata",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 9950,
+  "merma": 0
+ },
+ {
+  "id": "I44",
+  "nombre": "Placer manzana",
+  "unidadCompra": "pack",
+  "factor": 6,
+  "unidadUso": "unidad",
+  "precio": 6800,
+  "merma": 0
  }
 ],
  productos: [
@@ -350,6 +431,13 @@ window.CATALOGO = {
   "insumo": null
  },
  {
+  "id": "B01",
+  "nombre": "Agua 500 ml",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I20"
+ },
+ {
   "id": "B02",
   "nombre": "Coca",
   "categoria": "Bebidas",
@@ -378,6 +466,62 @@ window.CATALOGO = {
   "insumo": "I24"
  },
  {
+  "id": "B09",
+  "nombre": "Coca lata",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I43"
+ },
+ {
+  "id": "B10",
+  "nombre": "Sprite lata",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I42"
+ },
+ {
+  "id": "B11",
+  "nombre": "Manaos lata",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I41"
+ },
+ {
+  "id": "B12",
+  "nombre": "Power Frut",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I36"
+ },
+ {
+  "id": "B13",
+  "nombre": "Power Azul",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I37"
+ },
+ {
+  "id": "B14",
+  "nombre": "Power Manzana",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I38"
+ },
+ {
+  "id": "B15",
+  "nombre": "Power Ananá",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I39"
+ },
+ {
+  "id": "B16",
+  "nombre": "Speed",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I40"
+ },
+ {
   "id": "B06",
   "nombre": "Monster mango",
   "categoria": "Bebidas",
@@ -397,6 +541,13 @@ window.CATALOGO = {
   "categoria": "Bebidas",
   "precio": 5000,
   "insumo": "I35"
+ },
+ {
+  "id": "B17",
+  "nombre": "Placer manzana",
+  "categoria": "Bebidas",
+  "precio": 4000,
+  "insumo": "I44"
  }
 ],
  recetas: [

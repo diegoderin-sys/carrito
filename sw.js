@@ -1,6 +1,6 @@
 // Service worker: guarda la app para usarla sin wifi.
 // Al haber red, baja la versión nueva y la activa la próxima vez que se abre la app.
-const CACHE = 'carrito-v5';
+const CACHE = 'carrito-v6';
 const ARCHIVOS = [
   './',
   './index.html',
